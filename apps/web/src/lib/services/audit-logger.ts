@@ -4,7 +4,7 @@ const env = (import.meta as unknown as { env?: Record<string, string> }).env;
 const API_BASE_URL =
   env?.VITE_API_URL ||
   (typeof process !== "undefined" ? process.env?.NEXT_PUBLIC_API_URL : undefined) ||
-  "http://localhost:8000/api/v1";
+  "http://localhost:9003/api/v1";
 
 export interface AuditLogData {
   action: string;

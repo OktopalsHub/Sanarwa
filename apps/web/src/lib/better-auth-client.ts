@@ -44,7 +44,7 @@ function baseURL(): string {
     const origin = api.replace(/\/api\/v[0-9]+\/?$/, "").replace(/\/+$/, "");
     return `${origin}${BASE_PATH}`;
   }
-  return `http://localhost:8000${BASE_PATH}`;
+  return `http://localhost:9003${BASE_PATH}`;
 }
 
 export const authClient = createAuthClient({

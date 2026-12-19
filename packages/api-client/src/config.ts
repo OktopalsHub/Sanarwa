@@ -38,8 +38,8 @@ function readMode(): string {
 
 const defaultEnvironmentConfig: EnvironmentConfig = {
   development: {
-    baseUrl: "http://localhost:8000",
-    wsUrl: "ws://localhost:8000",
+    baseUrl: "http://localhost:9003",
+    wsUrl: "ws://localhost:9003",
     timeout: 30000,
     retryAttempts: 1,
     retryDelay: 1000,
@@ -73,8 +73,8 @@ const defaultEnvironmentConfig: EnvironmentConfig = {
 };
 
 const baseConfig: ApiConfig = {
-  baseUrl: "http://localhost:8000",
-  wsUrl: "ws://localhost:8000",
+  baseUrl: "http://localhost:9003",
+  wsUrl: "ws://localhost:9003",
   timeout: 10000,
   retryAttempts: 3,
   retryDelay: 1000,
@@ -138,7 +138,7 @@ export const getCorsConfig = () => {
 
   const corsConfig = {
     development: {
-      origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
+      origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
       credentials: true,
     },
     staging: {

@@ -20,8 +20,6 @@
     "paths": {
       "@/*": ["./src/*"],
       "@sanarwa/api-client": ["../../packages/api-client/src/index.ts"],
-      "@sanarwa/ui": ["../../packages/ui/src/index.ts"],
-      "@sanarwa/ui/*": ["../../packages/ui/src/*"],
       "@sanarwa/core": ["../../packages/core/src/index.ts"]
     }
   },

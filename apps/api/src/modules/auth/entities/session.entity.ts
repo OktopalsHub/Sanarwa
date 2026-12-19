@@ -7,22 +7,22 @@ import { BaseEntity } from "../../../common/database/entities/base.entity";
 @Index(["activeOrganizationId"])
 @Index(["token"], { unique: true })
 export class Session extends BaseEntity {
-  @Column({ name: "user_id", type: "char", length: 36 })
+  @Column({ type: "varchar", length: 36 })
   userId: string;
 
-  @Column({ name: "active_organization_id", type: "varchar", length: 36, nullable: true })
+  @Column({ type: "varchar", length: 36, nullable: true })
   activeOrganizationId?: string | null;
 
-  @Column({ name: "expires_at", type: "timestamp" })
+  @Column({ type: "timestamp" })
   expiresAt: Date;
 
   @Column({ type: "text", unique: true })
   token: string;
 
-  @Column({ name: "ip_address", type: "varchar", length: 45, nullable: true })
+  @Column({ type: "varchar", length: 45, nullable: true })
   ipAddress?: string | null;
 
-  @Column({ name: "user_agent", type: "text", nullable: true })
+  @Column({ type: "text", nullable: true })
   userAgent?: string | null;
 
   @ManyToOne("User", (user: User) => user.sessions, { onDelete: "CASCADE" })

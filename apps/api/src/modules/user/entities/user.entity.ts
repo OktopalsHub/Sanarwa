@@ -12,7 +12,7 @@ export class User extends BaseEntity {
   @Column({ type: "varchar", length: 255, nullable: true })
   password?: string | null;
 
-  @Column({ name: "email_verified", default: false })
+  @Column({ default: false })
   emailVerified: boolean;
 
   @Column({ length: 100 })

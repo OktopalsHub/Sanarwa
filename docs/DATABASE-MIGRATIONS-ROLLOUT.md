@@ -10,7 +10,7 @@ How to apply, verify, and roll back the Sanarwa schema migrations.
   - `1794349055403-DeliveryStateSplit`
   - `1794349055404-WorkflowScheduleCursor`
   - `1794349055405-NotificationLogTrackingIdIndex`
-- **Validated on an empty PostgreSQL 16 database:** `pnpm --filter @sanarwa/api migration:run` applies all 5, creates 54 public tables + `migrations` (5 rows), and `migration:revert` + `migration:run` succeeds for the latest migration. (Validated with `postgres:16-alpine`; `uuid-ossp` present.)
+- **Validated on an empty PostgreSQL 16 database:** `pnpm --filter @sanarwa/api migration:run` applies all 5, creates 54 public tables + `migrations` (5 rows), and `migration:revert` + `migration:run` succeeds for the latest migration. (Validated with `postgres:16-alpine`; images are now pinned to `postgres:18-alpine`, so re-run this validation before relying on 18.)
 - **Runtime config:** `synchronize: false`, `migrationsRun: true`, `migrationsTransactionMode: "all"` in `data-source.ts`. Migrations run from the **compiled** output (`dist/common/database/data-source.js`), so build before running CLI migrations.
 
 ## Baseline strategy for existing environments

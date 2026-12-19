@@ -7,7 +7,7 @@
 #
 # Images are pinned to versions already present in the local docker cache
 # (verified via `docker images`) so starting this never pulls anything new:
-#   postgres:16-alpine  721873c34ceb
+#   postgres:18-alpine  898c60cb390d
 #   redis:7-alpine      858f009f9709
 #
 # Usage:
@@ -19,7 +19,7 @@
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_USER: sanarwa
       POSTGRES_PASSWORD: sanarwa
@@ -27,7 +27,7 @@ services:
     ports:
       - "5441:5432"
     volumes:
-      - sanarwa_postgres_data:/var/lib/postgresql/data
+      - sanarwa_postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U sanarwa -d sanarwa_db"]
       interval: 5s

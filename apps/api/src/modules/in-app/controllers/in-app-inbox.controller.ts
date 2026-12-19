@@ -1,13 +1,13 @@
 import { Body, Controller, Get, Patch, Post, Query, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { CurrentTenantId } from "../../../common/decorators";
-import { TenantMemberGuard } from "../../../common/guards";
+import { TenantContextGuard } from "../../../common/guards";
 import { AuthGuard } from "../../auth/guards/jwt-auth.guard";
 import { InAppFeedService } from "../services/in-app-feed.service";
 
 @ApiTags("In-App Inbox")
 @ApiBearerAuth()
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 @Controller("tenants/:tenantId/in-app")
 export class InAppInboxController {
   constructor(private readonly feedService: InAppFeedService) {}

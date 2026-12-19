@@ -26,13 +26,13 @@ import { CreateApiKeyDto } from "./dto/create-api-key.dto";
 import { UpdateApiKeyDto } from "./dto/update-api-key.dto";
 import { ApiKeyQueryDto } from "./dto/api-key-query.dto";
 import { CurrentMemberId, CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../../modules/auth/guards/jwt-auth.guard";
 
 @ApiTags("API Keys")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/projects/:projectId/api-keys")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class ApiKeyController {
   constructor(private readonly apiKeyService: ApiKeyService) {}
 

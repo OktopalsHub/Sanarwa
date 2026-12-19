@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Param, Post, UseGuards } from "@nestjs/common";
 import { ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentTenantId, CurrentUserId } from "../../../common/decorators";
-import { TenantMemberGuard } from "../../../common/guards";
+import { TenantContextGuard } from "../../../common/guards";
 import { AuthGuard } from "../../auth/guards/jwt-auth.guard";
 import { DevicePlatform } from "../enums/device-platform.enum";
 import { DeviceRegistrationService } from "../services/device-registration.service";
@@ -30,7 +30,7 @@ export class TestPushDto {
 
 @ApiTags("Device Registration")
 @Controller("tenants/:tenantId/devices")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class DeviceRegistrationController {
   constructor(
     private readonly deviceRegistrationService: DeviceRegistrationService,

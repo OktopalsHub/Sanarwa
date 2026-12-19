@@ -1,13 +1,13 @@
 import { Controller, Get, Param, Query, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentTenantId } from "../../../common/decorators";
-import { TenantMemberGuard } from "../../../common/guards";
+import { TenantContextGuard } from "../../../common/guards";
 import { TenantService } from "../tenant.service";
 
 @ApiTags("quota")
 @Controller("tenants/:tenantId/quota")
 @ApiBearerAuth()
-@UseGuards(TenantMemberGuard)
+@UseGuards(TenantContextGuard)
 export class QuotaController {
   constructor(private readonly tenantService: TenantService) {}
 

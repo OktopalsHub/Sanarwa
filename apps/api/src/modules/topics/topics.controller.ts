@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, Post, UseGuards } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from "@nestjs/swagger";
 import { IsString } from "class-validator";
 import { CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../auth/guards/jwt-auth.guard";
 import { TopicsService } from "./topics.service";
 
@@ -17,7 +17,7 @@ export class TopicSubscriptionDto {
 @ApiTags("Topics")
 @ApiBearerAuth()
 @Controller("topics")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class TopicsController {
   constructor(private readonly topicsService: TopicsService) {}
 

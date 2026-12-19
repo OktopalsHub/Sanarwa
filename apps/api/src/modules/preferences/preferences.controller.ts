@@ -13,7 +13,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../auth/guards/jwt-auth.guard";
 import { PreferencesService } from "./preferences.service";
 import { NotificationPreference } from "./entities/notification-preference.entity";
@@ -26,7 +26,7 @@ import {
 
 @ApiTags("Preferences")
 @ApiBearerAuth()
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 @Controller("tenants/:tenantId")
 export class PreferencesController {
   constructor(private readonly preferencesService: PreferencesService) {}

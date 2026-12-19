@@ -20,7 +20,7 @@ import {
   ApiCreatedResponse,
 } from "@nestjs/swagger";
 import { CurrentMemberId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../../modules/auth/guards/jwt-auth.guard";
 import { CreateProjectDto } from "./dto/create-project.dto";
 import { ProjectQueryDto } from "./dto/project-query.dto";
@@ -31,7 +31,7 @@ import { ProjectService } from "./project.service";
 @ApiTags("Projects")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/projects")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
 

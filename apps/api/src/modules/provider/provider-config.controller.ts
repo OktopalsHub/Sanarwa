@@ -14,7 +14,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../../modules/auth/guards/jwt-auth.guard";
 import { CreateProviderConfigDto } from "./dto/create-provider-config.dto";
 import { ProviderConfigQueryDto } from "./dto/provider-config-query.dto";
@@ -26,7 +26,7 @@ import { ProviderService } from "./provider.service";
 @ApiTags("provider-configs")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/projects/:projectId/provider-configs")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class ProviderConfigController {
   constructor(
     private readonly providerService: ProviderService,

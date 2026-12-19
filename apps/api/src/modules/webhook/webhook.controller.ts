@@ -18,13 +18,13 @@ import {
   ApiResponse,
   ApiTags,
 } from "@nestjs/swagger";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { CreateWebhookDto, UpdateWebhookDto, WebhookResponseDto } from "./dto";
 import { WebhookService } from "./webhook.service";
 
 @ApiTags("Webhooks")
 @ApiBearerAuth()
-@UseGuards(TenantMemberGuard)
+@UseGuards(TenantContextGuard)
 @Controller("tenants/:tenantId/webhooks")
 export class WebhookController {
   constructor(private readonly webhookService: WebhookService) {}

@@ -7,7 +7,7 @@ export const CurrentMember = createParamDecorator(
     const member = request.member;
 
     if (!member) {
-      throw new Error("Member context not found. Make sure TenantMemberGuard is applied.");
+      throw new Error("Member context not found. Make sure TenantContextGuard is applied.");
     }
 
     return data ? member[data] : member;
@@ -20,7 +20,7 @@ export const CurrentMemberId = createParamDecorator(
     const member = request.member;
 
     if (!member) {
-      throw new Error("Member context not found. Make sure TenantMemberGuard is applied.");
+      throw new Error("Member context not found. Make sure TenantContextGuard is applied.");
     }
 
     return member.id;
@@ -33,7 +33,7 @@ export const CurrentTenantId = createParamDecorator(
     const member = request.member;
 
     if (!member) {
-      throw new Error("Member context not found. Make sure TenantMemberGuard is applied.");
+      throw new Error("Member context not found. Make sure TenantContextGuard is applied.");
     }
 
     return member.tenantId;

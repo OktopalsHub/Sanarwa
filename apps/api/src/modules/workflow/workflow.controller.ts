@@ -13,7 +13,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../auth/guards/jwt-auth.guard";
 import { WorkflowService } from "./workflow.service";
 import {
@@ -26,7 +26,7 @@ import {
 @ApiTags("Workflows")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/workflows")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class WorkflowController {
   constructor(private readonly workflowService: WorkflowService) {}
 

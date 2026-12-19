@@ -3,10 +3,9 @@ import {
   ExecutionContext,
   ForbiddenException,
   Injectable,
-  Optional,
   UnauthorizedException,
 } from "@nestjs/common";
-import { Reflector } from "@nestjs/core";
+import { ModuleRef, Reflector } from "@nestjs/core";
 import { PUBLIC_KEY } from "../../modules/auth/decorators/public.decorator";
 import { OrganizationService } from "../../modules/organization/organization.service";
 import { TenantMemberService } from "../../modules/tenant-member/tenant-member.service";
@@ -17,8 +16,7 @@ import { AuthenticatedRequest, MemberContext } from "../interfaces/request-conte
 export class TenantContextGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
-    @Optional() private readonly organizationService?: OrganizationService,
-    @Optional() private readonly tenantMemberService?: TenantMemberService,
+    private readonly moduleRef: ModuleRef,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -31,50 +29,67 @@ export class TenantContextGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
-
-    if (!request.user?.id && !request?.auth?.principalId) {
+    const userId = request.user?.id ?? request.auth?.principalId;
+    if (!userId) {
       throw new UnauthorizedException("User not authenticated");
     }
 
-    const userId = request.user?.id || request.auth?.principalId;
     const rawTenantId =
       request.params?.tenantId ||
       request.headers["x-tenant-id"] ||
       (request.auth as { activeOrganizationId?: string | null } | undefined)?.activeOrganizationId;
     const tenantId = Array.isArray(rawTenantId) ? rawTenantId[0] : rawTenantId;
-
     if (!tenantId) {
-      throw new ForbiddenException("Tenant ID required via route param or X-Tenant-ID header");
+      throw new ForbiddenException(
+        "Tenant ID required via X-Tenant-ID header, session, or route param",
+      );
     }
 
-    if (this.organizationService) {
-      const membership = await this.organizationService.getMembership(tenantId, userId);
+    const member = await this.findMembership(tenantId, userId);
+    if (!member) {
+      throw new ForbiddenException("User is not a member of this tenant");
+    }
+
+    request.member = member;
+    return true;
+  }
+
+  private async findMembership(tenantId: string, userId: string): Promise<MemberContext | null> {
+    const organizationService = this.lookup(OrganizationService);
+    if (organizationService) {
+      const membership = await organizationService.getMembership(tenantId, userId);
       if (membership) {
-        request.member = {
+        return {
           id: membership.id,
           userId: membership.userId,
           tenantId: membership.organizationId,
           role: toRole(membership.role),
         };
-        return true;
       }
     }
 
-    if (this.tenantMemberService) {
-      const member = await this.tenantMemberService.getMemberByUserId(tenantId, userId);
+    const tenantMemberService = this.lookup(TenantMemberService);
+    if (tenantMemberService) {
+      const member = await tenantMemberService.getMemberByUserId(tenantId, userId);
       if (member) {
-        const memberContext: MemberContext = {
+        return {
           id: member.id,
           userId: member.user.id,
           tenantId: member.tenant.id,
           role: member.role,
         };
-        request.member = memberContext;
-        return true;
       }
     }
 
-    throw new ForbiddenException("User is not a member of this tenant");
+    return null;
+  }
+
+  private lookup<T>(token: new (...args: never[]) => T): T | undefined {
+    try {
+      return this.moduleRef.get<T>(token, { strict: false });
+    } catch {
+      return undefined;
+    }
   }
 }
 

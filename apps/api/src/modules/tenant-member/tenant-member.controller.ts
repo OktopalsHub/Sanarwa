@@ -11,7 +11,7 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from "@nestjs/swagger";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../../modules/auth/guards/jwt-auth.guard";
 import { UpdateTenantMemberDto } from "../tenant/dto/update-tenant-member.dto";
 import { TenantMemberQueryDto } from "./dto/tenant-member-query.dto";
@@ -21,7 +21,7 @@ import { TenantMemberService } from "./tenant-member.service";
 @ApiTags("Tenant Members")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class TenantMemberController {
   constructor(private readonly tenantMemberService: TenantMemberService) {}
 

@@ -13,14 +13,14 @@ import {
 } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiBearerAuth } from "@nestjs/swagger";
 import { CurrentTenantId } from "../../../common/decorators";
-import { TenantMemberGuard } from "../../../common/guards";
+import { TenantContextGuard } from "../../../common/guards";
 import { NotificationCenterService } from "../services/notification-center.service";
 import { NotificationCenterStatus } from "../services/notification-center.types";
 
 @ApiTags("notifications/center")
 @Controller("tenants/:tenantId/notifications/center")
 @ApiBearerAuth()
-@UseGuards(TenantMemberGuard)
+@UseGuards(TenantContextGuard)
 export class NotificationCenterController {
   constructor(private readonly service: NotificationCenterService) {}
 

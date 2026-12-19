@@ -13,7 +13,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentMemberId, CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../auth/guards/jwt-auth.guard";
 import { CampaignService } from "./campaign.service";
 import { CampaignQueryDto } from "./dto/campaign-query.dto";
@@ -23,7 +23,7 @@ import { UpdateCampaignDto } from "./dto/update-campaign.dto";
 @ApiTags("Campaigns")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/campaigns")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class CampaignController {
   constructor(private readonly campaignService: CampaignService) {}
 

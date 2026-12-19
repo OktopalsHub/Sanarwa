@@ -25,7 +25,7 @@ import {
 } from "@nestjs/swagger";
 import { CurrentMember, CurrentTenantId } from "../../../common/decorators";
 import { IPaginatedData } from "../../../common/dto/pagination.dto";
-import { TenantMemberGuard } from "../../../common/guards";
+import { TenantContextGuard } from "../../../common/guards";
 import {
   AuthenticatedRequest,
   MemberContext,
@@ -180,7 +180,7 @@ export class TenantController {
   }
 
   @Get(":tenantId")
-  @UseGuards(TenantMemberGuard)
+  @UseGuards(TenantContextGuard)
   @ApiOperation({
     summary: "Get tenant by ID",
     description: "Retrieve a specific tenant by its unique identifier",
@@ -212,7 +212,7 @@ export class TenantController {
   }
 
   @Patch(":tenantId")
-  @UseGuards(TenantMemberGuard)
+  @UseGuards(TenantContextGuard)
   @ApiOperation({
     summary: "Update tenant",
     description: "Update tenant information (name, subdomain, status, etc.)",
@@ -253,7 +253,7 @@ export class TenantController {
 
   @Patch(":tenantId/suspend")
   @HttpCode(HttpStatus.OK)
-  @UseGuards(TenantMemberGuard)
+  @UseGuards(TenantContextGuard)
   @ApiOperation({
     summary: "Suspend tenant",
     description: "Suspend a tenant (disable all operations)",
@@ -286,7 +286,7 @@ export class TenantController {
 
   @Patch(":tenantId/activate")
   @HttpCode(HttpStatus.OK)
-  @UseGuards(TenantMemberGuard)
+  @UseGuards(TenantContextGuard)
   @ApiOperation({
     summary: "Activate tenant",
     description: "Activate a suspended tenant",
@@ -322,7 +322,7 @@ export class TenantController {
 
   @Delete(":tenantId")
   @HttpCode(HttpStatus.NO_CONTENT)
-  @UseGuards(TenantMemberGuard)
+  @UseGuards(TenantContextGuard)
   @ApiOperation({
     summary: "Delete tenant",
     description: "Permanently delete a tenant and all associated data",

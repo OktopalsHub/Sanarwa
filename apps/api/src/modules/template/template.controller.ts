@@ -15,7 +15,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentMemberId, CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../auth/guards/jwt-auth.guard";
 import { CreateTemplateDto } from "./dto/create-template.dto";
 import { RenderTemplateDto } from "./dto/render-template.dto";
@@ -26,7 +26,7 @@ import { TemplateService } from "./template.service";
 @ApiTags("Templates")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/templates")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class TemplateController {
   constructor(private readonly templateService: TemplateService) {}
 

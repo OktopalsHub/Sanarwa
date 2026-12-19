@@ -16,7 +16,7 @@ import { IsEnum, IsObject, IsOptional, IsString } from "class-validator";
 import { MessagePriority } from "./message.entity";
 import { ApiBearerAuth, ApiHeader, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentTenantId } from "../../common/decorators/current-context.decorator";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { ApiKeyAuthGuard } from "../api-key/guards/api-key-auth.guard";
 import { Public } from "../auth/decorators/public.decorator";
 import { AuthGuard } from "../auth/guards/jwt-auth.guard";
@@ -136,7 +136,7 @@ export class MessagingController {
   }
 
   @Get()
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get messages with pagination" })
   @ApiResponse({
@@ -152,7 +152,7 @@ export class MessagingController {
   }
 
   @Get("stats/delivery")
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get delivery statistics" })
   @ApiResponse({
@@ -168,7 +168,7 @@ export class MessagingController {
   }
 
   @Get("stats/breakdown")
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get daily and per-channel delivery breakdown for a window" })
   @ApiResponse({
@@ -184,7 +184,7 @@ export class MessagingController {
   }
 
   @Get(":id/status")
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get message status" })
   @ApiResponse({
@@ -205,7 +205,7 @@ export class MessagingController {
   }
 
   @Get(":id/deliveries")
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get message delivery reports" })
   @ApiResponse({
@@ -225,7 +225,7 @@ export class MessagingController {
   }
 
   @Get(":id")
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Get message log detail" })
   @ApiResponse({ status: 200, description: "Message detail retrieved" })
@@ -235,7 +235,7 @@ export class MessagingController {
   }
 
   @Delete(":id")
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Cancel a scheduled message" })
   @ApiResponse({
@@ -259,7 +259,7 @@ export class MessagingController {
   }
 
   @Patch(":id")
-  @UseGuards(AuthGuard, TenantMemberGuard)
+  @UseGuards(AuthGuard, TenantContextGuard)
   @ApiBearerAuth()
   @ApiOperation({ summary: "Edit a scheduled message (title/body/data/priority/send time)" })
   @ApiResponse({

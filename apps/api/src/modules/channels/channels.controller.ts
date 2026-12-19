@@ -12,7 +12,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentMemberId, CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../auth/guards/jwt-auth.guard";
 import { ChannelsService } from "./channels.service";
 import { ConnectChannelDto, TestChannelDto } from "./dto/connect-channel.dto";
@@ -20,7 +20,7 @@ import { ConnectChannelDto, TestChannelDto } from "./dto/connect-channel.dto";
 @ApiTags("channels")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/channels")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class ChannelsController {
   constructor(private readonly channelsService: ChannelsService) {}
 

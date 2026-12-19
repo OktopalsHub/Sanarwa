@@ -12,7 +12,7 @@ import {
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { CurrentMemberId, CurrentTenantId } from "../../common/decorators";
-import { TenantMemberGuard } from "../../common/guards";
+import { TenantContextGuard } from "../../common/guards";
 import { AuthGuard } from "../../modules/auth/guards/jwt-auth.guard";
 import { CreateInviteDto } from "./dto/create-invite.dto";
 import { InviteQueryDto } from "./dto/invite-query.dto";
@@ -21,7 +21,7 @@ import { InviteService } from "./invite.service";
 @ApiTags("Invites")
 @ApiBearerAuth()
 @Controller("tenants/:tenantId/invites")
-@UseGuards(AuthGuard, TenantMemberGuard)
+@UseGuards(AuthGuard, TenantContextGuard)
 export class InviteController {
   constructor(private readonly inviteService: InviteService) {}
 

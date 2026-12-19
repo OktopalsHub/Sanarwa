@@ -21,6 +21,7 @@ import { ErrorsModule } from "./common/errors";
 import { ErrorHandlingModule } from "./common/errors/error-handling.module";
 import { PasswordService } from "./common/helpers/password.service";
 import { GlobalErrorInterceptor } from "./common/interceptors/global-error.interceptor";
+import { TenantContextInterceptor } from "./common/interceptors/tenant-context.interceptor";
 import { AsyncLoggingInterceptor } from "./common/logging";
 import { ErrorAlertingInterceptor } from "./common/monitoring/interceptors/error-alerting.interceptor";
 import { MetricsInterceptor } from "./common/monitoring/interceptors/metrics.interceptor";
@@ -197,6 +198,10 @@ import { QuotasModule } from "./modules/quotas/quotas.module";
     {
       provide: APP_INTERCEPTOR,
       useClass: ErrorAlertingInterceptor,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: TenantContextInterceptor,
     },
   ],
 })
